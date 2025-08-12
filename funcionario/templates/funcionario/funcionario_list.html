@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="{% url 'funcionario_create' %}" class="btn btn-primary mb-3">Criar Filme</a>
+
+<ul>
+    {% for funcionario in object_list %}
+        <li>{{ funcionario.titulo }} - {{ funcionario.diretor }}
+            <img src="{{ funcionario.capa.url }}" alt="{{ funcionario.titulo }}" width=100>
+            <a href="{% url 'funcionario_detail' funcionario.pk %}" class="btn btn-primary">Detalhes</a>
+            <a href="{% url 'funcionario_update' funcionario.pk %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'funcionario_delete' funcionario.pk %}" class="btn btn-danger">Excluir</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+
+{% endblock %}

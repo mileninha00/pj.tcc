@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="{% url 'tipofaq_create' %}" class="btn btn-primary mb-3">Criar tipofaq</a>
+
+<ul>
+    {% for tipofaq in object_list %}
+        <li>{{ tipofaq.titulo }} - {{ tipofaq.diretor }}
+            <img src="{{ tipofaq.capa.url }}" alt="{{ tipofaq.titulo }}" width=100>
+            <a href="{% url 'tipofaq_detail' tipofaq.pk %}" class="btn btn-primary">Detalhes</a>
+            <a href="{% url 'tipofaq_update' tipofaq.pk %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'tipofaq_delete' tipofaq.pk %}" class="btn btn-danger">Excluir</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+
+{% endblock %}

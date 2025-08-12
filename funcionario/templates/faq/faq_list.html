@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="{% url 'faq_create' %}" class="btn btn-primary mb-3">Criar Filme</a>
+
+<ul>
+    {% for faq in object_list %}
+        <li>{{ faq.titulo }} - {{ faq.diretor }}
+            <img src="{{ faq.capa.url }}" alt="{{ faq.titulo }}" width=100>
+            <a href="{% url 'faq_detail' faq.pk %}" class="btn btn-primary">Detalhes</a>
+            <a href="{% url 'faq_update' faq.pk %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'faq_delete' faq.pk %}" class="btn btn-danger">Excluir</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+
+{% endblock %}

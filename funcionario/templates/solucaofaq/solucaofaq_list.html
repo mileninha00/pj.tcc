@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<a href="{% url 'solucaofaq_create' %}" class="btn btn-primary mb-3">Criar solucao</a>
+
+<ul>
+    {% for solucaofaq in object_list %}
+        <li>{{ solucaofaq.titulo }} - {{ solucaofaq.diretor }}
+            <img src="{{ solucaofaq.capa.url }}" alt="{{ solucaofaq.titulo }}" width=100>
+            <a href="{% url 'solucaofaq_detail' solucaofaq.pk %}" class="btn btn-primary">Detalhes</a>
+            <a href="{% url 'solucaofaq_update' solucaofaq.pk %}" class="btn btn-secondary">Editar</a>
+            <a href="{% url 'solucaofaq_delete' solucaofaq.pk %}" class="btn btn-danger">Excluir</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+
+{% endblock %}
